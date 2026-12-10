@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
-import { FaXTwitter } from "react-icons/fa6";
 import HomeHeader from "../../components/HomeHeader";
 import HeroProductSlideshow from "../../components/HeroProductSlideshow";
 import Footer from "../../components/Footer";
@@ -83,35 +82,6 @@ function GatheringProduct({ children }: { children: ReactNode }) {
   );
 }
 
-function ProfileReveal({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const element = ref.current;
-    if (!element || !window.IntersectionObserver) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          element.dataset.revealed = "true";
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    element.dataset.revealed = "false";
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
-      delete element.dataset.revealed;
-    };
-  }, []);
-
-  return (
-    <div ref={ref} className={styles.profileReveal}>
-      {children}
-    </div>
-  );
-}
 
 function Page({ data }: { data: HomePageData }) {
   const { latestPosts, featuredPosts, newsItems, error } = data;

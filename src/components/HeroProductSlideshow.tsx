@@ -16,25 +16,14 @@ type Product = {
 export default function HeroProductSlideshow({ products }: { products: Product[] }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [hovered, setHovered] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window.matchMedia !== "function") return;
-    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update = () => setReducedMotion(media.matches);
-    update();
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, []);
-
-  useEffect(() => {
-    if (paused || hovered || reducedMotion || products.length < 2) return;
+    if (paused || products.length < 2) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % products.length);
     }, 6000);
     return () => window.clearInterval(timer);
-  }, [paused, hovered, reducedMotion, products.length]);
+  }, [paused, products.length]);
 
   if (!products.length) return null;
   const index = active % products.length;
@@ -52,11 +41,9 @@ export default function HeroProductSlideshow({ products }: { products: Product[]
       role="region"
       aria-roledescription="カルーセル"
       aria-label="プロダクトの紹介"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
       onFocusCapture={() => setPaused(true)}
     >
-      <div className={styles.heroSlideStage} aria-live={paused || reducedMotion ? "polite" : "off"}>
+      <div className={styles.heroSlideStage} aria-live={paused ? "polite" : "off"}>
         <a
           className={styles.heroProductCard}
           href={product.href}
@@ -93,11 +80,6 @@ export default function HeroProductSlideshow({ products }: { products: Product[]
           ))}
         </div>
         <button type="button" aria-label="次のプロダクト" onClick={() => selectSlide(index + 1)}>→</button>
-        {!reducedMotion && (
-          <button type="button" className={styles.heroSlidePlayback} onClick={() => setPaused((current) => !current)}>
-            {paused ? "再生" : "一時停止"}
-          </button>
-        )}
       </div>
     </div>
   );

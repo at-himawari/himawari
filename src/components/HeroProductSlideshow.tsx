@@ -32,7 +32,7 @@ export default function HeroProductSlideshow({ products }: { products: Product[]
     if (paused || hovered || reducedMotion || products.length < 2) return;
     const timer = window.setInterval(() => {
       setActive((current) => (current + 1) % products.length);
-    }, 5000);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, [paused, hovered, reducedMotion, products.length]);
 
